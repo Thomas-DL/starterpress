@@ -1,0 +1,39 @@
+{% set comment = comment|default('') %}
+{% set reply_link = reply_link|default('') %}
+{% set user = user|default('') %}
+
+{% if comment %}
+<pre>
+
+</pre>
+  <article class="group relative rounded-md font-body my-4 p-4 bg-gray-50" id="comment-{{ comment.id }}">
+    <div class="absolute -left-16 top-4">
+      <img src="https://api.dicebear.com/9.x/thumbs/svg?seed={{ comment.author.id }}_avatar" alt="{{ comment.author.display_name }} avatar" class="rounded-full w-12 h-12" />
+    </div>
+    <header class="flex items-center justify-between mb-4 text-xs text-gray-600">
+      <div class="flex items-center gap-x-2">
+      <span class="text-md font-semibold">{{ comment.author.display_name }}</span>
+      <svg viewBox="0 0 2 2" class="size-0.5 flex-none fill-gray-600">
+        <circle cx="1" cy="1" r="1" />
+      </svg>
+      <time datetime="{{ comment.date }}">{{ comment.date }}</time>
+      </div>
+      {% for role in user.roles %}
+        {% if role == 'Administrateur/administratrice' %}
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <a href="{{ comment.edit_link }}">
+              <i class="fa-solid fa-pencil"></i>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </header>
+
+    {{ comment.comment_content }}
+    <div class="flex items-center justify-end gap-x-2 mt-4 text-sm text-gray-600">
+      <i class="fa-solid fa-reply fa-xs"></i>
+      {{ reply_link }}
+    </div>
+  </article>
+
+{% endif %}

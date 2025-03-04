@@ -1,0 +1,239 @@
+{
+  "starterpress-general": [
+    {
+      "id": "starterpress_brand_logo",
+      "title": "Logo du site",
+      "description": "Le logo apparaît dans le header et le footer du site",
+      "callback": "brand_logo_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "media",
+      "default": ""
+    },
+    {
+      "id": "starterpress_free_audit_cta_link",
+      "title": "Lien du CTA Audit gratuit",
+      "callback": "free_audit_cta_link_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_book_call_cta_link",
+      "title": "Lien du CTA Réserver un appel",
+      "callback": "book_call_cta_link_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_boost_marketing_cta_link",
+      "title": "Lien du CTA Stratégie marketing",
+      "callback": "boost_marketing_cta_link_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_boost_seo_cta_link",
+      "title": "Lien du CTA Stratégie SEO",
+      "callback": "boost_seo_cta_link_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_newsletter_cta_link",
+      "title": "Lien du CTA d'inscription à la newsletter",
+      "callback": "newsletter_cta_link_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    }
+    ],
+  "starterpress-blog": [
+    {
+      "id": "starterpress_blog_active",
+      "title": "Blog",
+      "description": "Activer le blog",
+      "callback": "blog_active_callback",
+      "page": "starterpress-blog",
+      "section": "starterpress-blog-section",
+      "type": "checkbox",
+      "default": "1"
+    },
+    {
+      "id": "starterpress_blog_layout",
+      "title": "Layout",
+      "callback": "blog_layout_callback",
+      "page": "starterpress-blog",
+      "section": "starterpress-blog-section",
+      "type": "radio",
+      "choices": {
+        "list": "Liste",
+        "grid": "Grille"
+      },
+      "default": "list"
+    },
+    {
+      "id": "starterpress_blog_sidebar",
+      "title": "Sidebar",
+      "callback": "blog_sidebar_callback",
+      "page": "starterpress-blog",
+      "section": "starterpress-blog-section",
+      "type": "radio",
+      "choices": {
+        "right": "Droite",
+        "left": "Gauche",
+        "none": "Aucune"
+      },
+      "default": "right"
+    },
+    {
+      "id": "starterpress_blog_default_thumbnail",
+      "title": "Image par défaut",
+      "description": "Image par défaut pour les articles sans image",
+      "callback": "blog_default_thumbnail_callback",
+      "page": "starterpress-blog",
+      "section": "starterpress-blog-section",
+      "type": "media",
+      "default": ""
+    }
+  ],
+  "starterpress-members": [
+    {
+      "id": "starterpress_members_active",
+      "title": "Espace membres",
+      "description": "Activer l'espace membres",
+      "callback": "members_active_callback",
+      "page": "starterpress-members",
+      "section": "starterpress-members-section",
+      "type": "checkbox",
+      "default": "1"
+    }
+  ],
+  "starterpress-contact": [
+    {
+      "id": "starterpress_contact_form_title",
+      "title": "Titre du formulaire",
+      "description": "Titre du formulaire de contact",
+      "callback": "contact_form_title_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": "Contactez-nous"
+    },
+    {
+      "id": "starterpress_contact_form_description",
+      "title": "Description du formulaire",
+      "description": "Description du formulaire de contact",
+      "callback": "contact_form_description_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "textarea",
+      "class": "large-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_contact_form_company_address",
+      "title": "Adresse de l'entreprise",
+      "description": "Adresse de l'entreprise",
+      "callback": "contact_form_company_address_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_contact_form_company_phone",
+      "title": "Téléphone de l'entreprise",
+      "description": "Téléphone de l'entreprise",
+      "callback": "contact_form_company_phone_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_contact_form_company_email",
+      "title": "Email de l'entreprise",
+      "description": "Email de l'entreprise",
+      "callback": "contact_form_company_email_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    }
+  ],
+  "starterpress-social": [
+    {
+      "id": "starterpress_linkedin_url",
+      "title": "URL LinkedIn",
+      "description": "URL de votre profil LinkedIn",
+      "callback": "linkedin_url_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_facebook_url",
+      "title": "URL Facebook",
+      "description": "URL de votre page Facebook",
+      "callback": "facebook_url_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_instagram_url",
+      "title": "URL Instagram",
+      "description": "URL de votre page Instagram",
+      "callback": "instagram_url_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_youtube_url",
+      "title": "URL Youtube",
+      "description": "URL de votre page Youtube",
+      "callback": "youtube_url_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    },
+    {
+      "id": "starterpress_x_url",
+      "title": "URL X/Twitter",
+      "description": "URL de votre page X/Twitter",
+      "callback": "x_url_callback",
+      "page": "starterpress-general",
+      "section": "starterpress-general-section",
+      "type": "text",
+      "class": "regular-text",
+      "default": ""
+    }
+  ]
+}

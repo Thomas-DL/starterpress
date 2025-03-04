@@ -1,0 +1,47 @@
+[
+  {
+    "parent_slug": "starterpress-general",
+    "page_title": "Général",
+    "menu_title": "Général",
+    "capability": "manage_options",
+    "menu_slug": "starterpress-general",
+    "callback": "render_option_page",
+    "position": 1
+  },
+  {
+    "parent_slug": "starterpress-general",
+    "page_title": "Blog",
+    "menu_title": "Blog",
+    "capability": "manage_options",
+    "menu_slug": "starterpress-blog",
+    "callback": "render_option_page",
+    "position": 2
+  },
+  {
+    "parent_slug": "starterpress-general",
+    "page_title": "Espace membre",
+    "menu_title": "Espace membre",
+    "capability": "manage_options",
+    "menu_slug": "starterpress-members",
+    "callback": "render_option_page",
+    "position": 3
+  },
+  {
+    "parent_slug": "starterpress-general",
+    "page_title": "Contact",
+    "menu_title": "Contact",
+    "capability": "manage_options",
+    "menu_slug": "starterpress-contact",
+    "callback": "render_option_page",
+    "position": 4
+  },
+  {
+    "parent_slug": "starterpress-general",
+    "page_title": "Réseaux sociaux",
+    "menu_title": "Réseaux sociaux",
+    "capability": "manage_options",
+    "menu_slug": "starterpress-social",
+    "callback": "render_option_page",
+    "position": 6
+  }
+]

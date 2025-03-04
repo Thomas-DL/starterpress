@@ -1,0 +1,158 @@
+{% extends '@layouts/base.twig' %}
+
+{% block body %}
+
+<div class="bg-white mx-auto max-w-7xl px-6 py-32 lg:px-8">
+  <div class="grid grid-cols-4 w-full text-base/7 text-gray-700">
+    <div class="flex-1 col-span-3 mr-16">
+      <article id="post-header">
+        <a href="{{ post.category.link }}" class="text-base/7 font-body font-semibold text-primary-600">
+          <i class="fa-solid fa-hashtag"></i> {{ post.category }}
+        </a>
+        <span class="text-gray-500 ml-4">
+          <i class="fa-solid fa-stopwatch"></i>
+          {{ post.reading_time }}
+        </span>
+        {% include "@components/utils/text-title.twig" with {
+          level: 'h1',
+          text: post.title
+        } %}
+        {% if post.excerpt %}
+        <p class="mt-6 font-body text-xl/8">{{ post.excerpt({ read_more: '' }) }}</p>
+        {% endif %}
+      </article>
+      <article id="post-content" class="my-10 max-w-2xl">
+        {{ post.content }}
+      </article>
+      {# Post nav link #}
+      <div class="flex justify-between">
+        <div class="flex-1 w-full">
+          {% if post.prev %}
+            <a href="{{ post.prev.link }}" class="flex flex-col items-start gap-y-2 py-4 pl-2 sm:p-8 bg-white hover:bg-gray-50 text-gray-600 hover:text-primary-600 transition-colors">
+              <div class="flex items-center gap-x-2 font-semibold">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span class="text-sm sm:text-base">Article précédent</span>
+              </div>
+              <p class="hidden sm:block">{{ post.prev }}</p>
+            </a>
+          {% endif %}
+        </div>
+        <div class="flex-1 w-full">
+          {% if post.next %}
+              <a href="{{ post.next.link }}" class="flex flex-col items-end gap-y-2 py-4 pr-2 sm:p-8 bg-white hover:bg-gray-50 text-gray-600 hover:text-primary-600 transition-colors">
+                <div class="flex items-center gap-x-2 font-semibold">
+                  <span class="text-sm sm:text-base">Article suivant</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+              <p class="hidden sm:block">{{ post.next }}</p>
+              </a>
+          {% endif %}
+        </div>
+      </div>
+      <hr class="mb-10" />
+      {# Featured posts #}
+      {% if post.featured_posts is not empty %}
+        <h4 class="my-10 text-gray-700 text-xl">Autres articles dans la même catégorie</h4>
+        {% for featured_post in post.featured_posts %}
+            {% include "@components/cards/list-post-card.twig" with { post: featured_post } %}
+        {% endfor %}
+        <hr class="my-10" />
+      {% endif %}
+      {% if function('get_option', 'default_comment_status') %}
+      {# Comments #}
+
+      <section id="comment" class="mt-10">
+        <div class="flex items-center justify-between mb-10">
+          <h4 class="text-gray-700 text-xl">Questions, réponses et commentaires</h4>
+          <span>
+            <i class="fa-solid fa-comments"></i>
+            {{ post.comment_count }}
+          </span>
+        </div>
+        {% for comment in post.comments %}
+          {% include "@components/comments/parent-comment.twig" with {
+            comment: comment,
+            reply_link: comment.reply_link( reply_text: 'Répondre' ),
+            user: user
+          } %}
+          {% if comment.children %}
+            {% for child_comment in comment.children %}
+              {% include "@components/comments/child-comment.twig" with {
+                comment: child_comment,
+                user: user
+              } %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        {# Comments pagination #}
+          {% if comments_pagination.total_pages > 1 %}
+              <nav class="comments-pagination mt-8" aria-label="Pagination des commentaires">
+                  <ul class="flex justify-center items-center space-x-2">
+                      {% if comments_pagination.current_page > 1 %}
+                          <li>
+                              <a href="{{ post.link }}comment-page-{{ comments_pagination.current_page - 1 }}/#comments"
+                                class="px-4 py-2 border rounded hover:bg-gray-100">
+                                  Précédent
+                              </a>
+                          </li>
+                      {% endif %}
+
+                      {% for i in range(1, comments_pagination.total_pages) %}
+                          <li>
+                              {% if i == comments_pagination.current_page %}
+                                  <span class="px-4 py-2 border rounded bg-primary text-primary-600 cursor-pointer">{{ i }}</span>
+                              {% else %}
+                                  <a href="{{ post.link }}comment-page-{{ i }}/#comments"
+                                    class="px-4 py-2 border rounded hover:bg-gray-100">
+                                      {{ i }}
+                                  </a>
+                              {% endif %}
+                          </li>
+                      {% endfor %}
+
+                      {% if comments_pagination.current_page < comments_pagination.total_pages %}
+                          <li>
+                              <a href="{{ post.link }}comment-page-{{ comments_pagination.current_page + 1 }}/#comments"
+                                class="px-4 py-2 border rounded hover:bg-gray-100">
+                                  Suivant
+                              </a>
+                          </li>
+                      {% endif %}
+                  </ul>
+              </nav>
+          {% endif %}
+        <hr class="my-10" />
+        {{ post.custom_comment_form }}
+      </section>
+      {% endif %}
+    </div>
+        {# Aside column #}
+    {% include "@components/navigation/summary/aside-summary.twig" %}
+    {# Main column #}
+  </div>
+</div>
+<div x-data="scrollProgress()"
+      x-init="init()"
+      class="fixed z-10 bottom-0 left-0 w-full h-2 bg-gray-200">
+    <div x-bind:style="{ width: progress + '%' }"
+          class="h-full bg-primary-600 transition-width"></div>
+</div>
+<script>
+    function scrollProgress() {
+        return {
+            progress: 0,
+            init() {
+                window.addEventListener('scroll', () => {
+                    const scrollTop = window.scrollY;
+                    const footer = document.querySelector('footer');
+                    const comment = document.querySelector('#comment');
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight - footer.offsetHeight - comment.offsetHeight;
+                    this.progress = (scrollTop / docHeight) * 100;
+                });
+            }
+        };
+    }
+</script>
+
+{% endblock %}
+

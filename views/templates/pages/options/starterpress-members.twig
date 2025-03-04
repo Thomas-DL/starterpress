@@ -1,0 +1,10 @@
+<div class="wrap">
+    <h1>Réglages de l'espace membres</h1>
+    <hr>
+    <form method="post" action="options.php">
+        {{ nonce_field|raw }}
+        {{ function('settings_fields', 'starterpress-members') }}
+        {{ function('do_settings_sections', 'starterpress-members') }}
+        {{ function('submit_button') }}
+    </form>
+</div>

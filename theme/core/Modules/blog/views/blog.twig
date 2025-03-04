@@ -1,0 +1,14 @@
+{% extends '@layouts/base.twig' %}
+
+{% block body %}
+  {% if blog_layout == 'grid' %}
+    {% include '@taxonomies/taxonomy-grid.twig' %}
+  {% elseif blog_layout == 'list' %}
+    {% include '@taxonomies/taxonomy-list.twig' %}
+  {% endif %}
+
+  <div class="flex justify-center">
+    {{ function('the_posts_pagination') }}
+  </div>
+
+{% endblock %}

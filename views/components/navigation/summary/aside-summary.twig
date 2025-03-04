@@ -1,0 +1,115 @@
+{# Container #}
+<aside
+    x-data="TableOfContent()"
+    x-init="init()"
+    x-ref="aside"
+    :style="'max-height:' + asideHeight + 'px'"
+    class="relative flex-col gap-y-4 hidden lg:flex">
+    {# Table of content #}
+    <div
+        x-ref="TableOfContent"
+        :class="{
+            'absolute top-0': isAtTop,
+            'absolute bottom-0': isAtBottom,
+            'fixed top-10': isFixed,
+        }"
+        :style="'width: ' + tocWidth + 'px'"
+        class="transition-all">
+        <ul class="flex flex-col space-y-2">
+            <template x-for="(item, index) in items" :key="index">
+                <li class="text-gray-900 hover:text-primary-600">
+                    <a
+                        :href="'#' + item.id"
+                        x-text="item.text"
+                        class="text-md font-body font-semibold">
+                    </a>
+                </li>
+            </template>
+        </ul>
+        <div class="my-6 space-y-6">
+            {% for term in post.call_to_actions %}
+                {% include "@components/ctas/" ~ term.slug ~ ".twig" ignore missing %}
+            {% endfor %}
+        </div>
+    </div>
+
+</aside>
+
+{# Script #}
+
+<script>
+
+document.addEventListener("alpine:init", () => {
+    Alpine.data("TableOfContent", () => ({
+
+        // Variables
+        items: [],
+        active: null,
+        tocWidth: 0,
+        tocHeight: 0,
+        asideHeight: 0,
+        isAtTop: true,
+        isAtBottom: false,
+        isFixed: false,
+        lastScrollY: window.scrollY,
+
+        init() {
+            this.generateTableOfContent();
+            this.$nextTick(() => {
+                this.calculateLimits();
+                window.addEventListener("scroll", this.handleScroll.bind(this));
+                window.addEventListener("resize", this.calculateLimits.bind(this));
+            });
+        },
+
+        generateTableOfContent() {
+            // select all headings in article with "post-content" id
+            const headings = document.querySelectorAll("#post-content h2, #post-content h3, #post-content h4, #post-content h5, #post-content h6");
+            this.items = Array.from(headings).map((heading, index) => {
+                const id = heading.id || `heading-${index}`;
+                heading.id = id;
+                return { id, text: heading.textContent };
+            });
+        },
+
+        calculateLimits() {
+            const asideEl = this.$refs.aside;
+            const postContent = document.getElementById("post-content");
+            const postHeader = document.getElementById("post-header");
+            const tocEl = this.$refs.TableOfContent;
+
+
+            this.tocWidth = asideEl.offsetWidth;
+            this.tocHeight = tocEl.offsetHeight;
+            this.asideHeight = postContent.offsetHeight + postHeader.offsetHeight + 42 ;
+        },
+
+        handleScroll() {
+            // Scroll Y value
+            const scrollY = window.scrollY;
+            // Scroll Y value of the post-content element beginning
+            const articleTop = document.getElementById("post-content").offsetTop;
+            // Scroll Y value of the post-content element end
+            const articleBottom = this.asideHeight - this.tocHeight;
+
+            if (scrollY < articleTop) {
+                this.isAtTop = true;
+                this.isAtBottom = false;
+                this.isFixed = false;
+            } else if (scrollY >= articleBottom) {
+                this.isAtTop = false;
+                this.isAtBottom = true;
+                this.isFixed = false;
+            } else {
+                this.isAtTop = false;
+                this.isAtBottom = false;
+                this.isFixed = true;
+            }
+        }
+
+
+
+    }));
+});
+
+</script>

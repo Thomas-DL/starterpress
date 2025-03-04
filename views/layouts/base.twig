@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html {{ site.language_attributes }}>
+<head>
+  <meta charset="{{ site.charset }}">
+  {{ function('wp_head') }}
+</head>
+<body class="{{ body_class }}">
+  <main id="site__content">
+  {# Header #}
+  {% include '@sections/header.twig' %}
+  {% if not function('is_front_page') %}
+    {# Breadcrumb #}
+    {% include '@components/navigation/breadcrumb/breadcrumb-1.twig' %}
+  {% endif %}
+
+  {# Main content #}
+  {% block body '' %}
+
+  {# Footer #}
+  {% include '@sections/footer.twig' %}
+  </main>
+  {# Scripts #}
+</body>
+{{ function('wp_footer') }}
+</html>

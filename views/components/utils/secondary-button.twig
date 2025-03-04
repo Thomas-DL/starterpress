@@ -1,0 +1,29 @@
+
+{% set icon = icon|default('') %}
+{% set iconLocaction = iconLocaction|default('left') %}
+{% set text = text|default('Bouton') %}
+{% set link = link|default('#') %}
+{% set classes = classes|default('') %}
+{% set type = type|default('link') %}
+
+{% if type == 'link' %}
+  <a href="{{ link|default('#') }}" class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 {{ classes }}">
+    {% if icon and iconLocaction == 'left' %}
+      <i class="{{ icon }} fa-lg"></i>
+    {% endif %}
+    {{ text }}
+    {% if icon and iconLocaction == 'right' %}
+      <i class="{{ icon }} fa-lg"></i>
+    {% endif %}
+  </a>
+{% elseif type == 'button' %}
+  <button type="submit" class="flex w-full items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 {{ classes }}">
+    {% if icon and iconLocaction == 'left' %}
+      <i class="{{ icon }} fa-lg"></i>
+    {% endif %}
+    {{ text }}
+    {% if icon and iconLocaction == 'right' %}
+      <i class="{{ icon }} fa-lg"></i>
+    {% endif %}
+  </button>
+{% endif %}

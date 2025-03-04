@@ -1,0 +1,22 @@
+{% set level = level|default('h2') %}
+{% set text = text|default('Titre') %}
+{% set class = class|default('') %}
+
+{% if level == 'h1' %}
+  {% set class = class ~ ' font-semibold text-5xl sm:text-6xl' %}
+{% elseif level == 'h2' %}
+  {% set class = class ~ ' font-semibold text-4xl sm:text-5xl' %}
+{% elseif level == 'h3' %}
+  {% set class = class ~ ' font-semibold text-3xl sm:text-4xl' %}
+{% elseif level == 'h4' %}
+  {% set class = class ~ ' font-semibold text-2xl sm:text-3xl' %}
+{% elseif level == 'h5' %}
+  {% set class = class ~ ' font-semibold text-xl sm:text-2xl' %}
+{% elseif level == 'h6' %}
+  {% set class = class ~ ' font-semibold text-lg sm:text-xl' %}
+{% endif %}
+{% if class == '' %}
+  {% set class = 'font-display tracking-tight text-gray-900' %}
+{% endif %}
+
+<{{ level }} class="font-display tracking-tight text-gray-900 {{ class }}">{{ text }}</{{ level }}>

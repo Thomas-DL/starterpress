@@ -1,0 +1,8 @@
+{% set name = name|default('') %}
+{% set id = id|default('') %}
+{% set rows = rows|default('') %}
+{% set placeholder = placeholder|default('') %}
+{% set classes = classes|default('') %}
+{% set required = required|default(false) %}
+
+<textarea name="{{ name }}" id="{{ id }}" rows="{{ rows }}" placeholder="{{ placeholder }}" {% if required %}required{% endif %} class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600 {{ classes }}"></textarea>

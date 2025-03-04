@@ -1,0 +1,327 @@
+{% extends '@layouts/base.twig' %}
+
+{% block body %}
+
+<div class="mx-auto grid grid-cols-3 gap-6 max-w-7xl p-6 lg:px-8">
+  <section id="summary" class="relative col-span-1">
+    <aside class="flex flex-col p-8 bg-gray-100 rounded-lg">
+        {% include "@components/utils/text-title.twig" with {
+          level: 'h4',
+          text: 'Sommaire',
+          class: 'text-2xl'
+        } %}
+      <hr class="my-4 border-gray-300">
+      <ul class="space-y-2">
+        <li class="text-base/6 text-gray-600 hover:text-primary-600 transition-colors">
+          <i class="fa-solid fa-hashtag"></i>
+          {% include "@components/utils/text-link.twig" with {
+            text: 'Couleurs',
+            href: '#colors'
+          } %}
+        </li>
+        <li class="text-base/6 text-gray-600 hover:text-primary-600 transition-colors">
+          <i class="fa-solid fa-hashtag"></i>
+          {% include "@components/utils/text-link.twig" with {
+            text: 'Typographies',
+            href: '#fonts'
+          } %}
+        </li>
+        <li class="text-base/6 text-gray-600 hover:text-primary-600 transition-colors">
+          <i class="fa-solid fa-hashtag"></i>
+          {% include "@components/utils/text-link.twig" with {
+            text: 'Boutons',
+            href: '#buttons'
+          } %}
+        </li>
+        <li class="text-base/6 text-gray-600 hover:text-primary-600 transition-colors">
+          <i class="fa-solid fa-hashtag"></i>
+          {% include "@components/utils/text-link.twig" with {
+            text: 'Articles',
+            href: '#posts'
+          } %}
+        </li>
+      </ul>
+    </aside>
+  </section>
+  <section id="content" class="col-span-2">
+    {# ============== #}
+    {# COLORS SECTION #}
+    {# ============== #}
+    <article id="colors" class="mb-16">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        {% include "@components/utils/text-title.twig" with {
+          level: 'h2',
+          text: 'Couleurs'
+        } %}
+        <hr class="my-4 border-gray-300">
+        <div class="space-y-6">
+          {# PRIMARY #}
+          <div class="mb-4">
+            {% include "@components/utils/text-title.twig" with {
+              level: 'h3',
+              text: 'Primary',
+              class: 'text-2xl font-normal'
+            } %}
+            <div class="flex flex-wrap gap-4">
+              <div class="p-4 w-12 h-12 bg-primary-100 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-200 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-300 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-400 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-500 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-600 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-700 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-800 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-primary-900 rounded-md text-center"></div>
+            </div>
+          </div>
+          {# GRAY #}
+          <div class="mb-4">
+            {% include "@components/utils/text-title.twig" with {
+              level: 'h3',
+              text: 'Gray',
+              class: 'text-2xl font-normal'
+            } %}
+            <div class="flex flex-wrap gap-4">
+              <div class="p-4 w-12 h-12 bg-gray-100 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-200 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-300 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-400 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-500 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-600 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-700 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-800 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-gray-900 rounded-md text-center"></div>
+            </div>
+          </div>
+          {# SUCCESS #}
+          <div class="mb-4">
+            {% include "@components/utils/text-title.twig" with {
+              level: 'h3',
+              text: 'Success',
+              class: 'text-2xl font-normal'
+            } %}
+            <div class="flex flex-wrap gap-4">
+              <div class="p-4 w-12 h-12 bg-success-100 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-200 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-300 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-400 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-500 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-600 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-700 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-800 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-success-900 rounded-md text-center"></div>
+            </div>
+          </div>
+          {# WARNING #}
+          <div class="mb-4">
+            {% include "@components/utils/text-title.twig" with {
+              level: 'h3',
+              text: 'Warning',
+              class: 'text-2xl font-normal'
+            } %}
+            <div class="flex flex-wrap gap-4">
+              <div class="p-4 w-12 h-12 bg-warning-100 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-200 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-300 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-400 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-500 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-600 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-700 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-800 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-warning-900 rounded-md text-center"></div>
+            </div>
+          </div>
+          {# DANGER #}
+          <div class="mb-4">
+            {% include "@components/utils/text-title.twig" with {
+              level: 'h3',
+              text: 'Danger',
+              class: 'text-2xl font-normal'
+            } %}
+            <div class="flex flex-wrap gap-4">
+              <div class="p-4 w-12 h-12 bg-danger-100 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-200 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-300 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-400 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-500 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-600 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-700 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-800 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-danger-900 rounded-md text-center"></div>
+            </div>
+          </div>
+          {# INFO #}
+          <div class="mb-4">
+            {% include "@components/utils/text-title.twig" with {
+              level: 'h3',
+              text: 'Info',
+              class: 'text-2xl font-normal'
+            } %}
+            <div class="flex flex-wrap gap-4">
+              <div class="p-4 w-12 h-12 bg-info-100 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-200 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-300 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-400 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-500 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-600 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-700 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-800 rounded-md text-center"></div>
+              <div class="p-4 w-12 h-12 bg-info-900 rounded-md text-center"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    {# ============= #}
+    {# FONTS SECTION #}
+    {# ============= #}
+    <article id="fonts" class="mb-16">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        {% include "@components/utils/text-title.twig" with {
+          level: 'h2',
+          text: 'Typographies'
+        } %}
+        <hr class="my-4 border-gray-300">
+        <div class="mb-4 space-y-6">
+          {% include "@components/utils/text-title.twig" with {
+            level: 'h1',
+            text: 'H1. Lorem ipsum dolor sit amet',
+          } %}
+          {% include "@components/utils/text-title.twig" with {
+            level: 'h2',
+            text: 'H2. Lorem ipsum dolor sit amet',
+          } %}
+          {% include "@components/utils/text-title.twig" with {
+            level: 'h3',
+            text: 'H3. Lorem ipsum dolor sit amet',
+          } %}
+          {% include "@components/utils/text-title.twig" with {
+            level: 'h4',
+            text: 'H4. Lorem ipsum dolor sit amet',
+          } %}
+          {% include "@components/utils/text-title.twig" with {
+            level: 'h5',
+            text: 'H5. Lorem ipsum dolor sit amet',
+          } %}
+          {% include "@components/utils/text-title.twig" with {
+            level: 'h6',
+            text: 'H6. Lorem ipsum dolor sit amet',
+          } %}
+          {% include "@components/utils/text-paragraph.twig" with {
+            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+          } %}
+          {% include "@components/utils/text-link.twig" with {
+            text: 'Lien vers la page d\'accueil',
+            href: function('home_url'),
+          } %}
+        </div>
+      </div>
+    </article>
+    {# =============== #}
+    {# BUTTONS SECTION #}
+    {# =============== #}
+    <article id="buttons" class="mb-16">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        {% include "@components/utils/text-title.twig" with {
+          level: 'h2',
+          text: 'Boutons'
+        } %}
+        <hr class="my-4 border-gray-300">
+        <div class="space-y-6">
+          <div class="flex gap-6">
+            <div>
+              {% include 'components/utils/primary-button.twig' with {
+                text: 'Primary Button',
+                classes: 'flex items-center justify-center w-full gap-x-2',
+                type: 'button'
+              } %}
+            </div>
+            <div>
+              {% include 'components/utils/primary-button.twig' with {
+                icon: 'fas fa-envelope',
+                iconLocaction: 'left',
+                text: 'Primary Button',
+                classes: 'flex items-center justify-center w-full gap-x-2',
+                type: 'button'
+              } %}
+            </div>
+            <div>
+              {% include 'components/utils/primary-button.twig' with {
+                icon: 'fas fa-envelope',
+                iconLocaction: 'right',
+                text: 'Primary Button',
+                classes: 'flex items-center justify-center w-full gap-x-2',
+                type: 'button'
+              } %}
+            </div>
+          </div>
+          <div class="flex gap-6">
+            <div>
+              {% include 'components/utils/secondary-button.twig' with {
+                text: 'Secondary Button',
+                classes: 'flex items-center justify-center w-full gap-x-2',
+                type: 'button'
+              } %}
+            </div>
+            <div>
+              {% include 'components/utils/secondary-button.twig' with {
+                icon: 'fas fa-envelope',
+                iconLocaction: 'left',
+                text: 'Secondary Button',
+                classes: 'flex items-center justify-center w-full gap-x-2',
+                type: 'button'
+              } %}
+            </div>
+            <div>
+              {% include 'components/utils/secondary-button.twig' with {
+                icon: 'fas fa-envelope',
+                iconLocaction: 'right',
+                text: 'Secondary Button',
+                classes: 'flex items-center justify-center w-full gap-x-2',
+                type: 'button'
+              } %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    {# ============= #}
+    {# POSTS SECTION #}
+    {# ============= #}
+    <article id="posts" class="mb-16">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        {% include "@components/utils/text-title.twig" with {
+          level: 'h2',
+          text: 'Articles'
+        } %}
+        <hr class="my-4 border-gray-300">
+        {% if blog_is_active %}
+            <div class="my-12">
+              <div class="mb-6">
+                {% include "@components/utils/text-title.twig" with {
+                  level: 'h3',
+                  text: 'Articles en grille'
+                } %}
+              </div>
+              {% include "@components/cards/grid-post-card.twig" with {
+                post: blog_post
+              } %}
+            </div>
+            <div class="my-12">
+              <div class="mb-6">
+                {% include "@components/utils/text-title.twig" with {
+                  level: 'h3',
+                  text: 'Articles en liste'
+                } %}
+              </div>
+              {% include "@components/cards/list-post-card.twig" with {
+                post: blog_post
+              } %}
+            </div>
+        {% endif %}
+      </div>
+    </article>
+  </section>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{
+    "name": "thomasdelage/starterpress",
+    "description": "StarterPress is a WordPress theme using a pretty modern stack of tools and technologies. It is a great starting point for building a custom WordPress theme. It is based on the Timber library and uses the Twig template engine. It also uses the Tailwind CSS framework for styling. It is a great theme for developers who want to build a custom WordPress theme using modern tools and technologies.",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Theme\\Core\\Options\\": "Theme/Core/Options/",
+            "Theme\\Core\\Options\\Class\\": "Theme/Core/Options/Class/",
+            "Theme\\Core\\Controllers\\": "Theme/Core/Controllers/",
+            "Theme\\Core\\Controllers\\Class\\": "Theme/Core/Controllers/Class/",
+            "Theme\\Core\\Modules\\Blog\\": "Theme/Core/Modules/Blog/",
+            "Theme\\Core\\Modules\\Blog\\Class\\": "Theme/Core/Modules/Blog/Class/",
+            "Theme\\Core\\Modules\\Breadcrumbs\\Class\\": "Theme/Core/Modules/Breadcrumbs/Class/",
+            "Theme\\Core\\Config\\": "Theme/Core/Config/",
+            "Theme\\Core\\Config\\Includes\\": "Theme/Core/Config/Includes/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Thomas",
+            "email": "software@thomasdelage.com"
+        }
+    ],
+    "require": {
+        "timber/timber": "^2.3"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        }
+    }
+}

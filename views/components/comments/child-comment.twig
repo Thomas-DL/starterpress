@@ -1,0 +1,31 @@
+{% set comment = comment|default('') %}
+{% set user = user|default('') %}
+
+{% if comment %}
+
+  <article class="relative group rounded-md font-body my-4 ml-16 p-4 bg-primary-600 text-gray-50" id="comment-{{ comment.id }}">
+    <div class="absolute -left-16 top-4">
+      <img src="https://api.dicebear.com/9.x/thumbs/svg?seed={{ comment.author.id }}_avatar" alt="{{ comment.author.display_name }} avatar" class="rounded-full w-12 h-12" />
+    </div>
+    <header class="flex items-center justify-between mb-4 text-xs ">
+      <div class="flex items-center gap-x-2">
+        <span class="text-md font-semibold">{{ comment.author.display_name }}</span>
+        <svg viewBox="0 0 2 2" class="size-0.5 flex-none fill-gray-50">
+          <circle cx="1" cy="1" r="1" />
+        </svg>
+        <time datetime="{{ comment.date }}">{{ comment.date }}</time>
+      </div>
+      {% for role in user.roles %}
+        {% if role == 'Administrateur/administratrice' %}
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <a href="{{ comment.edit_link }}">
+              <i class="fa-solid fa-pencil"></i>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </header>
+    {{ comment.comment_content }}
+  </article>
+
+{% endif %}

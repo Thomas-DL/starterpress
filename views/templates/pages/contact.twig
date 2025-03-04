@@ -1,0 +1,178 @@
+{% extends '@layouts/base.twig' %}
+
+{% block body %}
+<div class="relative isolate bg-white">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2">
+    <div class="relative px-6 pb-20 pt-24 sm:pt-32 lg:static lg:px-8 lg:py-48">
+      <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-lg">
+        <div class="absolute inset-y-0 left-0 -z-10 w-full overflow-hidden bg-gray-100 ring-1 ring-gray-900/10 lg:w-1/2">
+          <svg class="absolute inset-0 size-full stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]" aria-hidden="true">
+            <defs>
+              <pattern id="83fd4e5a-9d52-42fc-97b6-718e5d7ee527" width="200" height="200" x="100%" y="-1" patternUnits="userSpaceOnUse">
+                <path d="M130 200V.5M.5 .5H200" fill="none" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" stroke-width="0" fill="white" />
+            <svg x="100%" y="-1" class="overflow-visible fill-gray-50">
+              <path d="M-470.5 0h201v201h-201Z" stroke-width="0" />
+            </svg>
+            <rect width="100%" height="100%" stroke-width="0" fill="url(#83fd4e5a-9d52-42fc-97b6-718e5d7ee527)" />
+          </svg>
+        </div>
+        <h2 class="text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">{{ contact_title }}</h2>
+        <p class="mt-6 text-lg/8 text-gray-600">{{ contact_description }}</p>
+        <dl class="mt-10 space-y-4 text-base/7 text-gray-600">
+          <div class="flex gap-x-4">
+            <dt class="flex-none">
+              <span class="sr-only">Adresse</span>
+              <i class="fa-solid fa-building fa-xl text-gray-400"></i>
+            </dt>
+            <dd>{{ contact_company_address }}</dd>
+          </div>
+          <div class="flex gap-x-4">
+            <dt class="flex-none">
+              <span class="sr-only">Telephone</span>
+              <i class="fa-solid fa-phone fa-xl text-gray-400"></i>
+            </dt>
+            <dd><a class="hover:text-gray-900" href="tel:{{ contact_company_phone }}">{{ contact_company_phone }}</a></dd>
+          </div>
+          <div class="flex gap-x-4">
+            <dt class="flex-none">
+              <span class="sr-only">Email</span>
+              <i class="fa-solid fa-envelope fa-xl text-gray-400"></i>
+            </dt>
+            <dd><a class="hover:text-gray-900" href="mailto:{{ contact_company_email }}">{{ contact_company_email }}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <form action="{{ function('admin_url', 'admin-post.php')|esc_url }}" method="POST" class="px-6 pb-24 pt-20 sm:pb-32 lg:px-8 lg:py-48">
+      {{ nonce_field }}
+      <input type="hidden" name="action" value="contact_form">
+      <div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
+        <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+          <div>
+              {% include 'components/utils/input-label.twig' with {
+                label: 'first-name',
+                text: 'Prénom',
+              } %}
+            <div class="mt-2.5">
+              {% include 'components/utils/input-text.twig' with {
+                name: 'first-name',
+                id: 'first-name',
+                required: true,
+                classes: 'py-2'
+              } %}
+            </div>
+          </div>
+          <div>
+              {% include 'components/utils/input-label.twig' with {
+                label: 'last-name',
+                text: 'Nom',
+              } %}
+            <div class="mt-2.5">
+              {% include 'components/utils/input-text.twig' with {
+                name: 'last-name',
+                id: 'last-name',
+                required: true,
+                classes: 'py-2'
+              } %}
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+              {% include 'components/utils/input-label.twig' with {
+                label: 'email',
+                text: 'Email',
+              } %}
+              <div class="mt-2.5">
+              {% include 'components/utils/input-text.twig' with {
+                type: 'email',
+                name: 'email',
+                id: 'email',
+                required: true,
+                classes: 'py-2'
+              } %}
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+              {% include 'components/utils/input-label.twig' with {
+                label: 'phone-number',
+                text: 'Numéro de téléphone',
+              } %}
+              <div class="mt-2.5">
+              {% include 'components/utils/input-text.twig' with {
+                name: 'phone-number',
+                id: 'phone-number',
+                required: true,
+                classes: 'py-2'
+              } %}
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+              {% include 'components/utils/input-label.twig' with {
+                label: 'message',
+                text: 'Message',
+              } %}
+              <div class="mt-2.5">
+              {% include 'components/utils/input-textarea.twig' with {
+                name: 'message',
+                id: 'message',
+                rows: '4',
+              } %}
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 flex justify-end">
+          {% include 'components/utils/primary-button.twig' with {
+            icon: 'fas fa-paper-plane',
+            text: 'Envoyer',
+            classes: 'flex items-center justify-center gap-x-2',
+            type: 'button'
+          } %}
+        </div>
+      </div>
+      {% if status == 'success' %}
+        <div class="rounded-md bg-green-50 p-4 mt-8" x-data="{ show: true }" x-show="show">
+          <div class="flex items-center">
+            <div class="shrink-0">
+              <i class="fa-solid fa-circle-check text-green-400"></i>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm font-medium text-green-800">Message envoyé avec succès !</p>
+            </div>
+            <div class="ml-auto pl-3">
+              <div class="-mx-1.5 -my-1.5">
+                <button type="button" @click="show = false" class="inline-flex rounded-md bg-green-50 p-1.5 text-green-500 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 focus:ring-offset-green-50">
+                  <span class="sr-only">Dismiss</span>
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% elseif status == 'error' %}
+        <div class="rounded-md bg-red-50 p-4 mt-8" x-data="{ show: true }" x-show="show">
+          <div class="flex items-center">
+            <div class="shrink-0">
+              <i class="fa-solid fa-circle-check text-red-400"></i>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm font-medium text-red-800">Message envoyé avec succès !</p>
+            </div>
+            <div class="ml-auto pl-3">
+              <div class="-mx-1.5 -my-1.5">
+                <button type="button" @click="show = false" class="inline-flex rounded-md bg-red-50 p-1.5 text-red-500 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-red-50">
+                  <span class="sr-only">Dismiss</span>
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+

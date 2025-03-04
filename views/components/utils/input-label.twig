@@ -1,0 +1,5 @@
+{% set label = label|default('') %}
+{% set text = text|default('Label') %}
+{% set classes = classes|default('') %}
+
+<label for="{{ label }}" class="block text-sm/6 font-semibold text-gray-900 {{ classes }}">{{ text }}</label>

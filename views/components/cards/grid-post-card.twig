@@ -1,0 +1,35 @@
+<article class="group relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pb-8 pt-80 sm:pt-48 lg:pt-80">
+  {% if post.thumbnail %}
+    <img src="{{ post.thumbnail }}" alt="" class="absolute inset-0 -z-10 size-full object-cover group-hover:scale-105 transition-transform duration-300">
+  {% else %}
+    <img src="{{ function('wp_get_attachment_image_url', blog_default_thumbnail, 'large') }}" alt="" class="absolute inset-0 -z-10 size-full object-cover group-hover:scale-105 transition-transform duration-300">
+  {% endif %}
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-gray-900 via-gray-900/40"></div>
+  <div class="absolute inset-0 -z-10 rounded-2xl ring-1 ring-inset ring-gray-900/10"></div>
+
+  <div class="flex flex-wrap items-center justify-between gap-y-1 overflow-hidden text-sm/6 text-gray-300">
+    <div class="flex items-center gap-x-4">
+    <time datetime="2020-03-16">{{ post.date }}</time>
+      <svg viewBox="0 0 2 2" class="-ml-0.5 size-0.5 flex-none fill-white/50">
+        <circle cx="1" cy="1" r="1" />
+      </svg>
+      <div class="flex gap-x-2.5">
+        <a href="{{ post.category.link }}" class="relative z-10 rounded-full bg-primary-500/50 px-2 py-1 font-medium text-xs text-gray-50 hover:bg-primary-500/80 transition-all duration-300">{{ post.category }}</a>
+      </div>
+    </div>
+      {% if function('get_option', 'default_comment_status') %}
+        <div class="flex gap-x-2.5">
+          <span>
+          <i class="fa-solid fa-comments"></i>
+          {{ post.comment_count }}
+          </span>
+        </div>
+      {% endif %}
+  </div>
+  <h3 class="mt-3 text-lg/6 font-semibold text-white">
+    <a href="{{ post.link }}">
+      <span class="absolute inset-0"></span>
+      {{ post.title }}
+    </a>
+  </h3>
+</article>

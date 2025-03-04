@@ -1,0 +1,10 @@
+<div class="wrap">
+    <h1>Réglages du formulaire de contact</h1>
+    <hr>
+    <form method="post" action="options.php">
+        {{ nonce_field|raw }}
+        {{ function('settings_fields', 'starterpress-contact') }}
+        {{ function('do_settings_sections', 'starterpress-contact') }}
+        {{ function('submit_button') }}
+    </form>
+</div>

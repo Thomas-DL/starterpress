@@ -1,0 +1,6 @@
+{% set text = text|default('') %}
+{% set href = href|default('#') %}
+{% set underline = underline|default(false) %}
+{% set class = class|default('font-bold') %}
+
+<a href="{{ href }}" class="font-body text-base text-gray-900 hover:text-primary-600 transition-colors {{ underline ? 'underline' : '' }} {{ class }}">{{ text }}</a>

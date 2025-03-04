@@ -1,0 +1,10 @@
+<div class="wrap">
+    <h1>Réglages du blog</h1>
+    <hr>
+    <form method="post" action="options.php">
+        {{ nonce_field|raw }}
+        {{ function('settings_fields', 'starterpress-blog') }}
+        {{ function('do_settings_sections', 'starterpress-blog') }}
+        {{ function('submit_button') }}
+    </form>
+</div>

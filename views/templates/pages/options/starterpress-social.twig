@@ -1,0 +1,10 @@
+<div class="wrap">
+    <h1>Réglages des réseaux sociaux</h1>
+    <hr>
+    <form method="post" action="options.php">
+        {{ nonce_field|raw }}
+        {{ function('settings_fields', 'starterpress-social') }}
+        {{ function('do_settings_sections', 'starterpress-social') }}
+        {{ function('submit_button') }}
+    </form>
+</div>

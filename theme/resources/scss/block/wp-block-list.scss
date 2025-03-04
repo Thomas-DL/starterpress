@@ -1,0 +1,18 @@
+/** WP BLOCK LIST **/
+
+.wp-block-list {
+    margin-bottom: .5em;
+
+    li > .wp-block-list {
+        margin-left: 1.5em;
+        li::before {
+            content: '➤';
+            margin-right: .5em;
+          }
+    }
+
+    li::before {
+        content: '❖';
+        margin-right: .5em;
+    }
+}
